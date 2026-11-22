@@ -25,6 +25,21 @@ test('tracks concurrent routes and completes before becoming idle', async () => 
   assert.equal(routeProgressPhase.value, 'idle')
 })
 
+test('does not add another loading delay after a slow navigation', (t) => {
+  t.mock.timers.enable({ apis: ['Date', 'setTimeout'] })
+
+  startRouteProgress('/guide')
+  t.mock.timers.tick(500)
+  assert.equal(routeProgressPhase.value, 'loading')
+
+  finishRouteProgress('/guide')
+  t.mock.timers.tick(1)
+  assert.equal(routeProgressPhase.value, 'finishing')
+
+  t.mock.timers.tick(320)
+  assert.equal(routeProgressPhase.value, 'idle')
+})
+
 test('waits for duplicate starts of the same route to finish', async () => {
   startRouteProgress('/guide')
   startRouteProgress('/guide')
