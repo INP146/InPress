@@ -4,12 +4,19 @@ This repository treats InPress as the product and `apps/preview` as both its doc
 
 ## Commands
 
+Run these commands from the workspace root. Use Node.js 20.19 or later and the
+pnpm version pinned in the root `package.json` (`packageManager`).
+
 ```sh
-pnpm install
+pnpm install --frozen-lockfile
 pnpm dev
 pnpm check
 pnpm build
 ```
+
+`pnpm dev` starts the documentation preview. `pnpm check` type-checks and tests
+the theme, then builds the preview twice: once against the theme source and
+once against the built package, as a package consumer would use it.
 
 ## Structure
 
