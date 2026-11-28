@@ -38,11 +38,14 @@ function ensureLeadingSlash(path: string): string {
   return path.startsWith('/') ? path : `/${path}`
 }
 
+function normalizeSidebarPrefix(prefix: string): string {
+  return ensureLeadingSlash(prefix).replace(/\/+$/, '') || '/'
+}
+
 function matchesSidebarPrefix(path: string, prefix: string): boolean {
-  const normalizedPrefix = ensureLeadingSlash(prefix).replace(/\/+$/, '') || '/'
-  return normalizedPrefix === '/'
+  return prefix === '/'
     ? path.startsWith('/')
-    : path === normalizedPrefix || path.startsWith(`${normalizedPrefix}/`)
+    : path === prefix || path.startsWith(`${prefix}/`)
 }
 
 function resolveSidebarLink(link: string, base?: string): string {
@@ -60,8 +63,9 @@ function resolveSidebar(
 
   const normalizedPath = ensureLeadingSlash(path)
   const key = Object.keys(sidebar)
-    .sort((left, right) => right.split('/').length - left.split('/').length)
-    .find((candidate) => matchesSidebarPrefix(normalizedPath, candidate))
+    .map((key) => ({ key, prefix: normalizeSidebarPrefix(key) }))
+    .sort((left, right) => right.prefix.length - left.prefix.length)
+    .find(({ prefix }) => matchesSidebarPrefix(normalizedPath, prefix))?.key
   const resolved = key ? sidebar[key] : undefined
 
   if (!resolved) return { items: [] }

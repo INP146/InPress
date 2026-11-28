@@ -71,6 +71,18 @@ test('prefers the most specific sidebar prefix and applies its base', () => {
   )
 })
 
+test('prefers a nested sidebar even when only the broader prefix has a trailing slash', () => {
+  const mappedSidebar: DefaultTheme.Sidebar = {
+    '/guide/': [{ text: 'General setup', link: '/guide/advanced/setup' }],
+    '/guide/advanced': [{ text: 'Advanced setup', link: '/guide/advanced/setup' }]
+  }
+
+  assert.deepEqual(
+    resolveDocMetaBreadcrumbs(mappedSidebar, '/guide/advanced/setup', 'Setup'),
+    [{ text: 'Advanced setup', link: undefined }]
+  )
+})
+
 test('joins sidebar bases that omit a trailing slash', () => {
   const sidebarWithoutTrailingSlash: DefaultTheme.Sidebar = [
     {
