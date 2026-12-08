@@ -61,11 +61,14 @@ function resolveSidebar(
   if (Array.isArray(sidebar)) return { items: sidebar }
   if (!sidebar) return { items: [] }
 
-  const normalizedPath = ensureLeadingSlash(path)
+  const rawPath = ensureLeadingSlash(path)
+  const normalizedPath = normalizePath(rawPath)
   const key = Object.keys(sidebar)
     .map((key) => ({ key, prefix: normalizeSidebarPrefix(key) }))
     .sort((left, right) => right.prefix.length - left.prefix.length)
-    .find(({ prefix }) => matchesSidebarPrefix(normalizedPath, prefix))?.key
+    .find(({ prefix }) =>
+      matchesSidebarPrefix(rawPath, prefix) || matchesSidebarPrefix(normalizedPath, prefix)
+    )?.key
   const resolved = key ? sidebar[key] : undefined
 
   if (!resolved) return { items: [] }

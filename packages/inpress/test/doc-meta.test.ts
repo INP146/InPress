@@ -83,6 +83,32 @@ test('prefers a nested sidebar even when only the broader prefix has a trailing 
   )
 })
 
+test('matches a mapped sidebar at its section root regardless of URL suffix', () => {
+  const mappedSidebar: DefaultTheme.Sidebar = {
+    '/guide/': [{ text: 'Guide overview', link: '/guide/index.html' }]
+  }
+
+  for (const path of ['/guide/', '/guide.html', '/guide?mode=basic#overview']) {
+    assert.deepEqual(
+      resolveDocMetaBreadcrumbs(mappedSidebar, path, 'Page title fallback'),
+      [{ text: 'Guide overview', link: undefined }],
+      path
+    )
+  }
+})
+
+test('preserves an explicit nested sidebar for an index route', () => {
+  const mappedSidebar: DefaultTheme.Sidebar = {
+    '/guide/': [{ text: 'Guide overview', link: '/guide/index.html' }],
+    '/guide/index/': [{ text: 'Guide index', link: '/guide/index' }]
+  }
+
+  assert.deepEqual(
+    resolveDocMetaBreadcrumbs(mappedSidebar, '/guide/index', 'Page title fallback'),
+    [{ text: 'Guide index', link: undefined }]
+  )
+})
+
 test('joins sidebar bases that omit a trailing slash', () => {
   const sidebarWithoutTrailingSlash: DefaultTheme.Sidebar = [
     {
