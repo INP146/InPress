@@ -38,13 +38,20 @@ test('falls back to the page title when no sidebar item matches', () => {
 
 test('does not match sidebar prefixes across a path segment boundary', () => {
   const mappedSidebar: DefaultTheme.Sidebar = {
-    '/guide': [{ text: 'Guide', link: '/guide' }],
-    '/guides': [{ text: 'Guides', link: '/guides' }]
+    '/guide': [
+      { text: 'Guide', link: '/guide' },
+      { text: 'Wrong sidebar', link: '/guides' }
+    ],
+    '/': [{ text: 'All guides', link: '/guides' }]
   }
 
   assert.deepEqual(
-    resolveDocMetaBreadcrumbs(mappedSidebar, '/guides', 'Guides'),
-    [{ text: 'Guides', link: undefined }]
+    resolveDocMetaBreadcrumbs(mappedSidebar, '/guide', 'Page title fallback'),
+    [{ text: 'Guide', link: undefined }]
+  )
+  assert.deepEqual(
+    resolveDocMetaBreadcrumbs(mappedSidebar, '/guides', 'Page title fallback'),
+    [{ text: 'All guides', link: undefined }]
   )
 })
 
