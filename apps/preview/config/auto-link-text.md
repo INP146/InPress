@@ -3,13 +3,17 @@
 - Type: `boolean`
 - Default: `true`
 
-Shortens supported bare URLs into useful labels. GitHub and GitLab URLs become `user/repo`; npm package URLs become the package name.
+Shortens supported HTTPS URLs in page content when the visible link text is the URL itself:
+
+- GitHub repository links become `owner/repo`. Profile links and repository subpages keep their full URL text.
+- GitLab project links become `group/project` or `group/subgroup/project`. Links to project subpages such as `/-/issues/123` use the same project label.
+- npm package links become the package name, including the scope for scoped packages (for example, `@vueuse/core`).
 
 ```md
 <https://github.com/vuejs/vitepress>
 ```
 
-The example displays as `vuejs/vitepress`. Explicit Markdown labels are never changed:
+The example displays as `vuejs/vitepress`. A custom label such as `VitePress` stays unchanged:
 
 ```md
 [VitePress](https://github.com/vuejs/vitepress)
