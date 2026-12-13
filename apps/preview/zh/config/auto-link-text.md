@@ -19,5 +19,7 @@
 [VitePress](https://github.com/vuejs/vitepress)
 ```
 
-设置 `autoLinkText: false` 可保留完整 URL 文本。
+此功能只改变显示文字，不改变链接指向。链接文字含有行内标记时（例如 `` [`https://github.com/vuejs/vitepress`](https://github.com/vuejs/vitepress) ``），即使显示文字是 URL，也会原样保留。
+
+设置 `autoLinkText: false` 可让所有链接保留原有文字。
 

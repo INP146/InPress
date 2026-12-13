@@ -19,5 +19,7 @@ The example displays as `vuejs/vitepress`. A custom label such as `VitePress` st
 [VitePress](https://github.com/vuejs/vitepress)
 ```
 
-Set `autoLinkText: false` to preserve the full URL text.
+Only the visible label changes; the link destination stays the same. Link labels with inline markup, such as `` [`https://github.com/vuejs/vitepress`](https://github.com/vuejs/vitepress) ``, are left unchanged even if the visible text is the URL.
+
+Set `autoLinkText: false` to keep each link's original text.
 
