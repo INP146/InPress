@@ -28,6 +28,23 @@ test('tracks concurrent routes and completes before becoming idle', (t) => {
   assert.equal(routeProgressPhase.value, 'idle')
 })
 
+test('keeps the original loading start time when another route overlaps', (t) => {
+  t.mock.timers.enable({ apis: ['Date', 'setTimeout'] })
+
+  startRouteProgress('/guide')
+  t.mock.timers.tick(80)
+  startRouteProgress('/api')
+  finishRouteProgress('/guide')
+  finishRouteProgress('/api')
+
+  t.mock.timers.tick(39)
+  assert.equal(routeProgressPhase.value, 'loading')
+  t.mock.timers.tick(1)
+  assert.equal(routeProgressPhase.value, 'finishing')
+  t.mock.timers.tick(320)
+  assert.equal(routeProgressPhase.value, 'idle')
+})
+
 test('does not add another loading delay after a slow navigation', (t) => {
   t.mock.timers.enable({ apis: ['Date', 'setTimeout'] })
 
