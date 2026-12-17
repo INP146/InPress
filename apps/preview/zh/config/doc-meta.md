@@ -38,7 +38,9 @@ docMeta:
 ---
 ```
 
-同时兼容顶层的 `author`、`date`、`views`、`wordCount` 和 `readingTime` 字段。显式填写的 `date` 会覆盖 Git 时间。推荐使用嵌套形式以避免和其他插件冲突。在单页 frontmatter 中设置 `docMeta: false` 可以隐藏信息栏。
+同时兼容顶层的 `author`、`date`、`views`、`wordCount` 和 `readingTime` 字段。推荐使用嵌套形式以避免和其他插件冲突。在单页 frontmatter 中设置 `docMeta: false` 可以隐藏信息栏。
+
+显式填写的 `date` 会覆盖 Git 时间。使用带引号的字符串（如 `"2026-07-18"`）可指定显示文本；使用数字形式的 Unix 毫秒时间戳则会应用 `lastUpdated.formatOptions`。设置 `date: ""` 可仅隐藏日期，不会回退到 Git 时间。
 
 可以通过 CSS 变量调整显示效果：
 

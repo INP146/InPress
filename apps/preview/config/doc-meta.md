@@ -38,7 +38,9 @@ docMeta:
 ---
 ```
 
-Top-level `author`, `date`, `views`, `wordCount`, and `readingTime` fields are also recognized. An explicit `date` overrides the Git timestamp. The nested form avoids collisions with other plugins. Set `docMeta: false` in page frontmatter to hide the row for one document.
+Top-level `author`, `date`, `views`, `wordCount`, and `readingTime` fields are also recognized. The nested form avoids collisions with other plugins. Set `docMeta: false` in page frontmatter to hide the row for one document.
+
+An explicit `date` overrides the Git timestamp. Use a quoted string such as `"2026-07-18"` to control the displayed text, or a numeric Unix timestamp in milliseconds to apply `lastUpdated.formatOptions`. Set `date: ""` to hide just the date without falling back to the Git timestamp.
 
 Use CSS variables to adapt the presentation:
 
